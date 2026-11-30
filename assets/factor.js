@@ -33,7 +33,7 @@
   .fz-slot.filled { border-style:solid; border-color:var(--good); color:var(--good); background:var(--good-soft); }
   .fz-slot.active { border-color:var(--accent); background:var(--accent-soft); }
   .fz-chips { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; min-height:3.2rem; }
-  .fz-chip { background:var(--pop); color:#fff; font:800 1.5rem var(--serif); border-radius:14px; padding:.15rem .9rem; box-shadow:0 4px 0 color-mix(in srgb, var(--pop) 60%, #000); user-select:none; touch-action:none; }
+  .fz-chip { background:var(--pop); color:var(--pop-ink); font:800 1.5rem var(--serif); border-radius:14px; padding:.15rem .9rem; box-shadow:0 4px 0 color-mix(in srgb, var(--pop) 60%, #000); user-select:none; touch-action:none; }
   .fz-chip.used { opacity:.35; }
   .fz-q { text-align:center; font-weight:700; margin:.7rem 0 .3rem; }
   .fz-choices { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; }
@@ -228,6 +228,151 @@
     newRound();
   }
 
+
+  /* ---------- CommonFactors: which numbers go into both? ---------- */
+  const css2 = `
+  .cf-pair { display:flex; justify-content:center; gap:1.2rem; font:800 2.2rem var(--serif); margin:.2rem 0 .4rem; }
+  .cf-pair span { background:var(--accent-soft); border-radius:16px; padding:.1rem 1rem; }
+  .cf-chips { display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap; min-height:3rem; }
+  .cf-chip { background:var(--pop); color:var(--pop-ink); font:800 1.4rem var(--serif); border-radius:14px; min-width:2.9rem; text-align:center; padding:.15rem .6rem;
+    box-shadow:0 4px 0 color-mix(in srgb, var(--pop) 60%, #000); touch-action:none; user-select:none; }
+  .cf-chip.no { background:var(--bad-soft); color:var(--bad); box-shadow:none; text-decoration:line-through; }
+  .cf-box { margin:.8rem auto 0; max-width:32rem; min-height:4.2rem; border:3px dashed var(--good); border-radius:18px; background:var(--good-soft); padding:.5rem .7rem;
+    display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; justify-content:center; }
+  .cf-box .lbl { width:100%; text-align:center; font:700 .95rem var(--display); color:var(--good); }
+  .cf-box .cf-chip { background:var(--good); color:var(--surface); box-shadow:none; cursor:default; }
+  .cf-box .cf-chip.hcf { outline:4px solid var(--sun); outline-offset:2px; }
+  .cf-stars { text-align:center; font-size:1.3rem; letter-spacing:.2em; }
+
+  .ub-rows { display:grid; gap:6px; max-width:30rem; margin:.4rem auto; }
+  .ub-row { display:flex; gap:4px; flex-wrap:wrap; padding:5px 8px; background:var(--bg); border-radius:12px; align-items:center; }
+  .ub-row .n { font:800 .75rem var(--sans); color:var(--muted); width:1rem; }
+  .ub-total { text-align:center; font:800 1.5rem var(--serif); margin:.3rem 0; }
+  .ub-q { text-align:center; font-weight:700; margin:.6rem 0 .3rem; }
+  .ub-choices { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; }
+  .ub-choices button { font:800 1.2rem var(--serif); background:var(--surface); color:var(--ink); border:2px solid var(--rule); box-shadow:0 3px 0 var(--rule); }
+  .ub-choices button:hover { border-color:var(--accent); }
+  @media (orientation: landscape) and (max-height: 500px) {
+    .ub { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:1rem; align-items:center; }
+    .ub > .ub-rows { grid-row:1 / span 4; }
+    .ub > .feedback, .ub > .fz-next, .ub > .cf-stars { grid-column:1 / -1; }
+    .cf-pair { font-size:1.8rem; }
+  }`;
+  function addCSS2() {
+    if (document.getElementById("factor2-css")) return;
+    const s = document.createElement("style"); s.id = "factor2-css"; s.textContent = css2; document.head.appendChild(s);
+  }
+
+  // CommonFactors.mount(el, { pairs: [[6, 9], [12, 18]], onDone })
+  //   Drag (or tap) every number 2–9 that goes into BOTH numbers into the green box. Then the biggest is the HCF.
+  function commonFactors(el, opts) {
+    addCSS(); addCSS2();
+    const pairs = opts.pairs || [[6, 9], [8, 12], [12, 18], [10, 15]];
+    let n = 0, a, b, need, found, finished = false;
+    el.innerHTML = `<div class="cf-stars"></div><div class="cf-pair"></div><div class="cf-chips"></div>
+      <div class="cf-box"><span class="lbl">✅ Goes into both</span></div>
+      <div class="feedback" aria-live="polite"></div><div class="fz-next"><button type="button" hidden>Next pair ▶</button></div>`;
+    const $ = s => el.querySelector(s), box = $(".cf-box"), next = $(".fz-next button");
+    const stars = () => { $(".cf-stars").textContent = pairs.map((_, i) => (i < n ? "⭐" : "☆")).join(""); };
+    next.onclick = round;
+    function round() {
+      [a, b] = pairs[n]; next.hidden = true; found = [];
+      need = [2, 3, 4, 5, 6, 7, 8, 9].filter(k => a % k === 0 && b % k === 0);
+      $(".cf-pair").innerHTML = `<span>${a}</span><span>${b}</span>`;
+      box.innerHTML = `<span class="lbl">✅ Goes into both</span>`;
+      $(".cf-chips").innerHTML = [2, 3, 4, 5, 6, 7, 8, 9].map(k => `<span class="cf-chip" data-k="${k}">${k}</span>`).join("");
+      say(el, `Which of these numbers go into <strong>both</strong> ${a} and ${b}? Drag them into the green box (or tap them). There ${need.length === 1 ? "is 1" : "are " + need.length} to find.`);
+      el.querySelectorAll(".cf-chip").forEach(chip => Drag.attach(chip, {
+        targets: () => [box],
+        onDrop: () => tryIt(chip),
+        onTap: () => tryIt(chip)
+      }));
+    }
+    function tryIt(chip) {
+      const k = +chip.dataset.k;
+      if (chip.classList.contains("no") || found.includes(k)) return false;
+      const ra = a % k, rb = b % k;
+      if (ra || rb) {
+        chip.classList.add("no"); chip.dataset.locked = "1";
+        const miss = ra ? a : b, other = ra ? b : a;
+        say(el, `${k} doesn't go into ${miss} (${miss} ÷ ${k} = ${Math.floor(miss / k)} remainder ${miss % k})${!(other % k) ? `, even though it goes into ${other}` : ""}. It has to go into <strong>both</strong>.`, "bad");
+        return false;
+      }
+      found.push(k);
+      chip.remove();
+      box.insertAdjacentHTML("beforeend", `<span class="cf-chip pop-in" data-k="${k}">${k}</span>`);
+      if (found.length < need.length) { say(el, `✅ ${a} ÷ ${k} = ${a / k} and ${b} ÷ ${k} = ${b / k}. ${need.length - found.length} more to find!`, "good"); return true; }
+      const h = Math.max(...need);
+      box.querySelector(`.cf-chip[data-k="${h}"]`).classList.add("hcf");
+      n++; stars();
+      say(el, `🎉 <strong>${praise()}</strong> ${need.join(" and ")} go${need.length === 1 ? "es" : ""} into both. These are the <strong>common factors</strong>. The biggest, <strong>${h}</strong>, is the <strong>highest common factor</strong> (HCF for short).`, "good");
+      if (n >= pairs.length) {
+        if (!finished) { finished = true; if (window.Celebrate) Celebrate.burst(); if (opts.onDone) opts.onDone(); }
+        say(el, `🏆 All done${window.Lesson ? ", " + Lesson.name : ""}! The HCF is the biggest number that goes into both. You'll use it to factorise in a minute 👇`, "good");
+      } else next.hidden = false;
+      return true;
+    }
+    stars(); round();
+  }
+
+  // UndoBracket.mount(el, { rounds: [[3, 1, 4], [2, 1, 5], [4, 2, 1]], letter: "x", onDone })
+  //   Tiles already in equal rows (k rows of p·x + q). Pick what's in one row, then the bracket.
+  function undoBracket(el, opts) {
+    addCSS(); addCSS2();
+    const rounds = opts.rounds, L = opts.letter || "x";
+    let n = 0, finished = false;
+    el.classList.add("ub", "tb");
+    el.style.setProperty("--u", "clamp(22px, 6vw, 30px)");
+    const tileRow = (p, q) => `<span class="tile tx">${L}</span>`.repeat(p) + `<span class="tile t1">1</span>`.repeat(q);
+    function round() {
+      const [k, p, q] = rounds[n];
+      const total = `${term(k * p, L)} + ${k * q}`, inside = `${term(p, L)} + ${q}`;
+      el.innerHTML = `<div class="cf-stars"></div>
+        <div class="ub-rows">${Array.from({ length: k }, (_, i) => `<div class="ub-row"><span class="n">${i + 1}</span>${tileRow(p, q)}</div>`).join("")}</div>
+        <p class="ub-total">All the tiles: <span class="m">${ital(total)}</span></p>
+        <p class="ub-q"></p><div class="ub-choices"></div>
+        <div class="feedback" aria-live="polite"></div><div class="fz-next"><button type="button" hidden>Next one ▶</button></div>`;
+      el.querySelector(".cf-stars").textContent = rounds.map((_, i) => (i < n ? "⭐" : "☆")).join("");
+      el.querySelector(".fz-next button").onclick = round;
+      ask1();
+      function ask1() {
+        el.querySelector(".ub-q").innerHTML = `The tiles are in ${k} equal rows. What's in <strong>one row</strong>?`;
+        say(el, "");
+        const opts1 = shuffle([inside, total, `${term(p, L)} + ${k * q}`].filter((v, i, s) => s.indexOf(v) === i));
+        choices(opts1, inside, v => v === total ? `That's all the tiles together. Look at just row 1.` : `Count the 1 tiles in just row 1.`, () => ask2());
+      }
+      function ask2() {
+        el.querySelector(".ub-q").innerHTML = `So <span class="m">${ital(total)}</span> is ${k} rows of <span class="m">(${ital(inside)})</span>. Which bracket is that?`;
+        const right = `${k}(${inside})`;
+        const opts2 = shuffle([right, `${k * q}(${inside})`, `${k}(${total})`].filter((v, i, s) => s.indexOf(v) === i));
+        choices(opts2, right, () => `The number outside is how many <strong>rows</strong>. Inside is what's in <strong>one row</strong>.`, () => {
+          n++;
+          el.querySelector(".cf-stars").textContent = rounds.map((_, i) => (i < n ? "⭐" : "☆")).join("");
+          el.querySelector(".ub-q").innerHTML = ""; el.querySelector(".ub-choices").innerHTML = "";
+          say(el, `🎉 <span class="m">${ital(total)} = ${ital(right)}</span>. That's <strong>factorising</strong>! It's Lesson 1 backwards: ${k} rows of <span class="m">(${ital(inside)})</span>.`, "good");
+          if (n >= rounds.length) {
+            if (!finished) { finished = true; if (window.Celebrate) Celebrate.burst(); if (opts.onDone) opts.onDone(); }
+          } else el.querySelector(".fz-next button").hidden = false;
+        });
+      }
+      function choices(list, right, hint, ok) {
+        const box = el.querySelector(".ub-choices"); box.innerHTML = "";
+        list.forEach(v => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "pop-in"; b.innerHTML = ital(v);
+          b.onclick = () => {
+            if (v !== right) { b.disabled = true; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); return say(el, hint(v), "bad"); }
+            if (window.Sound) Sound.play("drop");
+            ok();
+          };
+          box.appendChild(b);
+        });
+      }
+    }
+    round();
+  }
+
   window.RowDeal = { mount: rowDeal };
+  window.CommonFactors = { mount: commonFactors };
+  window.UndoBracket = { mount: undoBracket };
   window.Factorise = { mount: factorise, round, gcd };
 })();

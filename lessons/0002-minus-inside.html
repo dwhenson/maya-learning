@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6c4ce0">
+<meta name="theme-color" content="#d6336c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Maya's Maths">
@@ -80,7 +80,7 @@
 <!-- 3. BUILD -->
 <section class="card" id="build">
   <div class="card-head"><span class="bubble">🧱</span><h2>Build it with tiles</h2><span class="chip">4 min</span></div>
-  <p>Meet the new tile. The <strong>red</strong> one is worth <strong>−1</strong>: it takes 1 away.</p>
+  <p>Meet the new tile. The <strong>purple</strong> one is worth <strong>−1</strong>: it takes 1 away.</p>
   <div class="box" style="display:flex;gap:1rem 1.4rem;flex-wrap:wrap;align-items:center;justify-content:center">
     <span><span class="tile tx" style="width:72px;height:30px">x</span> &nbsp;is worth <i>x</i></span>
     <span><span class="tile t1" style="width:30px;height:30px">1</span> &nbsp;is worth 1</span>
@@ -138,7 +138,7 @@
     </ol>
   </div>
 
-  <div class="quiz" data-answer="3" data-hint="Think of the red tiles: 4 rows, each with three −1 tiles. Are they worth plus or minus?" data-why="The minus belongs to the 3, so the 4 multiplies −3, giving −12. Like 4 rows of three red −1 tiles.">
+  <div class="quiz" data-answer="3" data-hint="Think of the purple tiles: 4 rows, each with three −1 tiles. Are they worth plus or minus?" data-why="The minus belongs to the 3, so the 4 multiplies −3, giving −12. Like 4 rows of three purple −1 tiles.">
     <p>Why is <span class="m">4(<i>x</i> − 3)</span> equal to <span class="m">4<i>x</i> − 12</span> and not <span class="m">4<i>x</i> + 12</span>?</p>
     <ol>
       <li>The 4 is always a minus</li>
@@ -172,6 +172,19 @@
     <label><input type="radio" name="feeling" value="Tricky"><span>😕 Tricky</span></label>
     <label><input type="radio" name="feeling" value="Lost"><span>😵‍💫 Lost</span></label>
   </fieldset>
+  <label for="fb-hardest"><strong>Which bit was hardest?</strong> <span class="meta">(optional)</span></label>
+  <select id="fb-hardest" name="hardest">
+    <option value="">Pick one…</option>
+    <option>Watch</option>
+    <option>Frog hops</option>
+    <option>Build with tiles</option>
+    <option>Drag the number</option>
+    <option>Spot the mistake</option>
+    <option>Practise</option>
+    <option>Remember it</option>
+    <option>All of it</option>
+    <option>Nothing, it was fine</option>
+  </select>
   <label for="fb-message"><strong>Anything to say or ask?</strong> <span class="meta">What was confusing? What did you like? What should be next?</span></label>
   <textarea id="fb-message" name="message" maxlength="2000" placeholder="e.g. I don't get why minus times minus is plus…"></textarea>
   <div class="fb-row"><button type="submit">Send 💌</button><p class="fb-status meta" aria-live="polite">It'll be read before your next lesson is made.</p></div>

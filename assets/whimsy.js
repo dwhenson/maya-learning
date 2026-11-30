@@ -17,7 +17,7 @@
  */
 (function () {
   const reduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const COLOURS = ["#ffc93c", "#ff5c8a", "#6c4ce0", "#10b3a3"];
+  const COLOURS = ["#f5c518", "#d6336c", "#ff8fb8", "#e0a100"];   // pink and gold sparkles
   const SPRING = "cubic-bezier(.34, 1.56, .64, 1)";
   const css = `
   .wh-spark { position:fixed; pointer-events:none; z-index:1500; width:var(--s); height:var(--s);

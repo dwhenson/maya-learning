@@ -45,7 +45,7 @@
   .te-slot { display:inline-grid; place-items:center; min-width:4.2rem; height:2.6rem; padding:0 .4rem; border-radius:12px; border:3px dashed var(--rule); background:var(--surface); color:var(--muted); }
   .te-slot.filled { border-style:solid; border-color:var(--good); background:var(--good-soft); color:var(--ink); }
   .te-chips { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; min-height:3rem; }
-  .te-chip { background:var(--pop); color:#fff; font:800 1.25rem var(--serif); border-radius:14px; padding:.2rem .8rem; box-shadow:0 4px 0 color-mix(in srgb, var(--pop) 60%, #000); touch-action:none; user-select:none; }
+  .te-chip { background:var(--pop); color:var(--pop-ink); font:800 1.25rem var(--serif); border-radius:14px; padding:.2rem .8rem; box-shadow:0 4px 0 color-mix(in srgb, var(--pop) 60%, #000); touch-action:none; user-select:none; }
   @media (max-width:520px) { .te-eq { font-size:1.15rem } .te-slot { min-width:3.4rem; height:2.3rem } }
   /* iPhone landscape: picture on the left, what to do on the right */
   @media (orientation: landscape) and (max-height: 500px) {

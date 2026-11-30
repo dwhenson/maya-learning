@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6c4ce0">
+<meta name="theme-color" content="#d6336c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Maya's Maths">
@@ -23,6 +23,16 @@
   .lesson-link .num { font: 700 1.6rem var(--display); color: var(--accent); width: 2.5rem; text-align: center; }
   .lesson-link strong { font: 600 1.25rem var(--display); display: block; }
   .soon { opacity: .55; }
+  .lesson-link { position: relative; }
+  .lesson-link .prog { position: absolute; top: .55rem; right: .7rem; font: 800 .7rem var(--sans); color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: .1rem .5rem; }
+  .lesson-link.finished .num { color: var(--good); }
+  details.finished { margin-top: 2.2rem; }
+  details.finished > summary { font: 600 1.25rem var(--display); cursor: pointer; list-style: none; display: flex; align-items: center; gap: .5rem; }
+  details.finished > summary::-webkit-details-marker { display: none; }
+  details.finished > summary::after { content: "▸"; color: var(--muted); transition: transform .2s; }
+  details.finished[open] > summary::after { transform: rotate(90deg); }
+  .you-said { position: relative; background: linear-gradient(135deg, var(--accent-soft), var(--pop-soft)); border-radius: var(--radius); padding: .9rem 2.6rem .9rem 1.1rem; margin: .6rem 0 0; }
+  .you-said button { position: absolute; top: .4rem; right: .4rem; width: 2rem; height: 2rem; padding: 0; background: transparent; color: var(--muted); box-shadow: none; font-size: 1rem; }
 </style>
 </head>
 <body>
@@ -33,17 +43,22 @@
     <p class="lede">Hi Maya! 👋 These short lessons are made just for you: videos, things to drag about, puzzles and games. Do one at a time, then come back another day.</p>
   </header>
 
+  <div class="you-said" id="you-said" hidden>
+    <strong>💌 You said, we did!</strong> Thanks for your feedback, Maya. You asked for <strong>pink and gold</strong>, so here it is ✨ Finished lessons now fold away at the bottom, and <strong>factorising</strong> has a new, gentler start with a warm-up. Keep telling us what you think!
+    <button type="button" aria-label="Hide this message">✕</button>
+  </div>
+
   <h2 style="margin-top:1.5rem">Brackets 🟪</h2>
   <div class="lesson-list" style="margin-top:.8rem">
-    <a class="card lesson-link" href="lessons/0001-brackets-as-rectangles.html">
+    <a class="card lesson-link" href="lessons/0001-brackets-as-rectangles.html" data-steps="6">
       <span class="num">1</span>
       <span><strong>Brackets are rectangles</strong><span class="meta">Build 3(x + 4) out of tiles and see why it's 3x + 12</span></span>
     </a>
-    <a class="card lesson-link" href="lessons/0002-minus-inside.html">
+    <a class="card lesson-link" href="lessons/0002-minus-inside.html" data-steps="7">
       <span class="num">2</span>
-      <span><strong>Minus signs inside ➖</strong><span class="meta">Frog hops, red tiles and why 4(x − 3) is 4x − 12</span></span>
+      <span><strong>Minus signs inside ➖</strong><span class="meta">Frog hops, purple tiles and why 4(x − 3) is 4x − 12</span></span>
     </a>
-    <a class="card lesson-link" href="lessons/0003-factorising.html">
+    <a class="card lesson-link" href="lessons/0003-factorising.html" data-steps="8">
       <span class="num">3</span>
       <span><strong>Factorising: brackets backwards 🔄</strong><span class="meta">Deal tiles into equal rows and pull out the highest common factor</span></span>
     </a>
@@ -55,7 +70,7 @@
 
   <h2 style="margin-top:2.2rem">Equations 🔺</h2>
   <div class="lesson-list" style="margin-top:.8rem">
-    <a class="card lesson-link" href="lessons/0004-triangle-equations.html">
+    <a class="card lesson-link" href="lessons/0004-triangle-equations.html" data-steps="6">
       <span class="num">4</span>
       <span><strong>Triangle equations</strong><span class="meta">Stretch a triangle, balance the scales, find the mystery angles</span></span>
     </a>
@@ -63,7 +78,7 @@
 
   <h2 style="margin-top:2.2rem">Percentages 🛍️</h2>
   <div class="lesson-list" style="margin-top:.8rem">
-    <a class="card lesson-link" href="lessons/0005-percentage-change.html">
+    <a class="card lesson-link" href="lessons/0005-percentage-change.html" data-steps="6">
       <span class="num">5</span>
       <span><strong>Prices up, prices down</strong><span class="meta">Sales, price rises and the multiplier trick, all with money</span></span>
     </a>
@@ -71,17 +86,52 @@
 
   <h2 style="margin-top:2.2rem">Number 🚌</h2>
   <div class="lesson-list" style="margin-top:.8rem">
-    <a class="card lesson-link" href="lessons/0006-bus-stop-division.html">
+    <a class="card lesson-link" href="lessons/0006-bus-stop-division.html" data-steps="4">
       <span class="num">6</span>
       <span><strong>Bus stop division</strong><span class="meta">Learn it in 5 minutes, then play 6 levels. Beat your best time!</span></span>
     </a>
-    <a class="card lesson-link" href="lessons/extra-negative-numbers.html">
+    <a class="card lesson-link" href="lessons/extra-negative-numbers.html" data-steps="4">
       <span class="num">±</span>
       <span><strong>Negative numbers warm-up</strong><span class="meta">Adding, taking away, times and divide with minus numbers. 10 minutes, any time</span></span>
     </a>
   </div>
 
+  <details class="finished" hidden>
+    <summary>Finished 🎉 <span class="meta finished-count"></span></summary>
+    <p class="meta">Tap one to do it again. Practising again another day is how it sticks!</p>
+    <div class="lesson-list" style="margin-top:.6rem"></div>
+  </details>
+
   <p class="meta" style="text-align:center;margin-top:2rem">📄 <a href="reference/expanding-brackets.html">Brackets cheat sheet</a></p>
 </main>
+<script>
+  // Finished lessons (every step ticked) fold away into "Finished"; others show how far she got.
+  (function () {
+    const box = document.querySelector("details.finished"), list = box.querySelector(".lesson-list");
+    let finished = 0;
+    document.querySelectorAll("a.lesson-link").forEach(card => {
+      const p = Lesson.progress(card.getAttribute("href")), done = p.done, total = +card.dataset.steps || p.total;
+      if (total && done >= total) {
+        card.classList.add("finished");
+        card.querySelector(".num").textContent = "✓";
+        list.appendChild(card);
+        finished++;
+      } else if (done) {
+        card.insertAdjacentHTML("beforeend", `<span class="prog">${total ? `${done} of ${total} steps` : "started"}</span>`);
+      }
+    });
+    if (finished) { box.hidden = false; box.querySelector(".finished-count").textContent = `(${finished})`; }
+    // Hide a topic heading if all its lessons are finished.
+    document.querySelectorAll("main > h2").forEach(h => {
+      const l = h.nextElementSibling;
+      if (l && l.classList.contains("lesson-list") && !l.children.length) { h.hidden = true; l.hidden = true; }
+    });
+    // "You said, we did" note, until she closes it.
+    const note = document.getElementById("you-said"), KEY = "note:you-said-2026-11-30";
+    let seen = false; try { seen = localStorage.getItem(KEY) === "1"; } catch (e) { /* fine */ }
+    if (!seen) note.hidden = false;
+    note.querySelector("button").onclick = () => { note.hidden = true; try { localStorage.setItem(KEY, "1"); } catch (e) { /* fine */ } };
+  })();
+</script>
 </body>
 </html>

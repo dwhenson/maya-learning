@@ -28,6 +28,8 @@
   .fb-form textarea { width:100%; min-height:6.5rem; font:inherit; font-size:1.05rem; color:var(--ink); background:var(--surface);
     border:2px solid var(--rule); border-radius:16px; padding:.7rem .9rem; resize:vertical; }
   .fb-form textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+  .fb-form select { display:block; font:inherit; font-weight:700; color:var(--ink); background:var(--surface); border:2px solid var(--rule); border-radius:14px; padding:.45rem .7rem; margin:.3rem 0 .8rem; max-width:100%; }
+  .fb-form select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
   .fb-row { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; margin-top:.7rem; }
   .fb-status { margin:0; font-weight:700; }
   .fb-sent { text-align:center; font-size:1.1rem; }
@@ -45,8 +47,8 @@
       form.addEventListener("submit", async e => {
         e.preventDefault();
         const data = new FormData(form);
-        if (!data.get("feeling") && !String(data.get("message") || "").trim()) {
-          say("Pick a face or write something first 🙂", "bad");
+        if (!data.get("feeling") && !data.get("hardest") && !String(data.get("message") || "").trim()) {
+          say("Pick a face, pick a bit, or write something first 🙂", "bad");
           return;
         }
         const btn = form.querySelector("button[type=submit]");

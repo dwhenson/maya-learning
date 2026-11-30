@@ -5,6 +5,7 @@
 - The parent set this up. Priority is a **strong mental model** plus practice, with no deadline. Explain *why* before *how*.
 - British English and UK school language: "expand", "simplify", "term", "like terms", "multiply out".
 - **Personal:** address Maya by name (hero greeting, praise via `Lesson.praise()`, finish messages). Set `<html data-learner="Maya">`. Story characters in questions (e.g. Sam) stay other people.
+- **Maya's own feedback (form, 25–29 Nov):** wants **pink and gold** (done 30 Nov: tokens in course.css; −1 tiles are now **purple**, so say "purple" not "red"); asked to hide lessons once done (home page now folds finished lessons into "Finished 🎉"); found factorising hard (see learning-records/0003). Check the Forms page before planning each lesson.
 - Quizzes: a wrong first answer gets a hint (`data-hint`) and a second go; reveal only after the second miss.
 - Subtle sound effects (`sounds.js`, with a mute toggle; the quiz has its own select/hint/correct/reveal/done sounds) and grab/grabbing cursors on anything draggable.
 - **Feedback 2026-11-23 (from parent):** reading-heavy lessons don't work. Wanted: much more hands-on interaction (drag things around), short videos embedded (BBC Bitesize, YouTube Shorts etc.), friendly formatting for a 12-year-old, and whimsical animations in the spirit of Josh Comeau's work. Every lesson should be mostly *doing*, with only a line or two of text per step.
@@ -76,5 +77,6 @@ Interleave earlier types into each new practice set (spacing).
 - Live site: https://maya-learning.netlify.app (Netlify, deploys automatically on every push to `main`)
 - Repo: https://github.com/dwhenson/maya-learning (public, by the parent's choice)
 - `build.sh` (run by netlify.toml) copies only `index.html`, `manifest.webmanifest`, `sw.js`, `lessons/`, `assets/`, `reference/`, `icons/` into `dist/`, so NOTES, MISSION, RESOURCES and learning records are in the repo but NOT on the website. Add any new public folder to the `cp` line in build.sh.
-- After a new lesson: add it to `index.html`, commit, `git push`. Live in about a minute.
+- After a new lesson: add it to `index.html` with `data-steps="N"` (N = number of journey steps; the home page uses it to fold finished lessons away), commit, `git push`. Live in about a minute. If you add or remove steps in a lesson, update its `data-steps`.
+- Progress keys: `steps:/lessons/name` (no .html; lesson.js merges older .html keys). Feedback forms include a "Which bit was hardest?" picker built from the journey titles.
 - **Maya's feedback:** Netlify dashboard → site maya-learning → Forms → `feedback`. Read these before planning each new lesson, and record anything useful in a learning record.

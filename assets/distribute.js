@@ -20,7 +20,7 @@
   .ds-wrap { position:relative; padding-top:56px; margin:.2rem auto 0; width:fit-content; max-width:100%; }
   .ds-arcs { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
   .ds-expr { display:flex; align-items:center; gap:.35rem; font:800 2.2rem var(--serif); }
-  .ds-chip { background:var(--pop); color:#fff; border-radius:14px; padding:.05rem .65rem; box-shadow:0 4px 0 color-mix(in srgb, var(--pop) 60%, #000); }
+  .ds-chip { background:var(--pop); color:var(--pop-ink); border-radius:14px; padding:.05rem .65rem; box-shadow:0 4px 0 color-mix(in srgb, var(--pop) 60%, #000); }
   .ds-term { border-radius:12px; padding:.05rem .5rem; background:var(--bg); border:2px solid var(--rule); cursor:pointer; transition:background .2s; }
   .ds-term.neg { color:var(--bad); }
   .ds-term.done { background:var(--good-soft); border-color:var(--good); cursor:default; }

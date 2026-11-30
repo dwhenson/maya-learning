@@ -2,7 +2,7 @@
  * TileBuilder: build a(x + b) out of algebra tiles by dragging.
  *
  *   TileBuilder.mount(el, { a: 3, b: 4, letter: "x", sign: 1, onDone() {} });
- *   sign: -1 builds a(x − b) with red −1 tiles (the tray then offers +1 and −1 tiles).
+ *   sign: -1 builds a(x − b) with purple −1 tiles (the tray then offers +1 and −1 tiles).
  *
  * Stage 1: drag x tiles and 1 tiles into row 1 to make (x + b).   (tap a tile in the row to remove it)
  * Stage 2: drag row 1 into the empty rows to make a copies.       (the "a lots of")
@@ -16,7 +16,7 @@
   .tile { display:inline-grid; place-items:center; height:var(--u, 36px); border-radius:9px; border:2px solid; font:800 1.1rem var(--serif); color:var(--ink); flex:none; }
   .tile.tx { width:calc(var(--u, 36px) * 2.55); background:var(--part-a); border-color:var(--part-a-edge); font-style:italic; }
   .tile.t1 { width:var(--u, 36px); background:var(--part-b); border-color:var(--part-b-edge); }
-  .tile.tn { width:var(--u, 36px); background:var(--bad-soft); border-color:var(--bad); color:var(--bad); font-size:.95rem; }
+  .tile.tn { width:var(--u, 36px); background:var(--neg-soft); border-color:var(--neg); color:var(--neg); font-size:.95rem; }
   .tb-tray .tile { box-shadow:0 3px 0 rgba(0,0,0,.12); }
   .tb-board { display:flex; gap:.6rem; margin-top:1rem; }
   .tb-side { flex:none; width:2.6rem; display:grid; place-items:center; border-right:3px solid var(--accent); border-radius:0 0 0 0;
@@ -29,7 +29,7 @@
   .tb-slot { display:flex; gap:5px; flex-wrap:wrap; flex:1; min-height:36px; align-items:center; }
   .tb-slot .hint { color:var(--muted); font-size:.9rem; }
   .tb-row:first-child:not(.draggable) .tb-slot .tile { cursor:pointer; }
-  .tb-handle { margin-left:auto; flex:none; background:var(--pop); color:#fff; font:800 .85rem var(--sans); padding:.35rem .7rem; border-radius:99px; white-space:nowrap; }
+  .tb-handle { margin-left:auto; flex:none; background:var(--pop); color:var(--pop-ink); font:800 .85rem var(--sans); padding:.35rem .7rem; border-radius:99px; white-space:nowrap; }
   .tb-slot { flex-wrap:nowrap; min-width:0; }
   .tb-row:first-child:not(.draggable) .tb-slot { flex-wrap:wrap; }   /* still building: allow extra tiles to wrap */
   @media (max-width:440px) {
@@ -139,7 +139,7 @@
         if (nn) parts = parts ? `${parts} − ${nn}` : `−${nn}`;
         parts = parts || "nothing yet";
         if (nx > 1) return say(`Row 1 is <span class="m">${ital(parts)}</span>. The bracket only has <strong>one</strong> <i>${L}</i>. Tap a tile to remove it.`, "bad");
-        if (neg && other) return say(`Row 1 has a yellow <strong>+1</strong> tile, but the bracket says <span class="m">− ${b}</span>. Use the red <strong>−1</strong> tiles. Tap the +1 to take it out.`, "bad");
+        if (neg && other) return say(`Row 1 has a yellow <strong>+1</strong> tile, but the bracket says <span class="m">− ${b}</span>. Use the purple <strong>−1</strong> tiles. Tap the +1 to take it out.`, "bad");
         if (want > b) return say(`Row 1 is <span class="m">${ital(parts)}</span>. That's too many ${neg ? "−1" : "1"} tiles. You need ${b}. Tap one to remove it.`, "bad");
         if (nx === 1 && want === b && !other) return toStage2();
         say(`Row 1 so far: <span class="m">${ital(parts)}</span>. Keep going!`);
@@ -183,8 +183,8 @@
       const nx = parseInt(ix.value, 10), n1 = parseInt(i1.value, 10);
       if (isNaN(nx) || isNaN(n1)) return say("Type a number in both boxes.", "bad");
       if (nx !== a) return say(`Count the <i>${L}</i> tiles again: there's one in each row, and there are ${a} rows.`, "bad");
-      if (n1 !== a * b) return say(`Count the ${neg ? "red −1" : "1"} tiles again: ${b} in each row, ${a} rows. That's ${a} × ${b}.`, "bad");
-      const ones = neg ? `${a * b} red tiles, each worth −1. That's <span class="m">−${a * b}</span>, so the minus stays!` : `<span class="m">${a * b}</span>.`;
+      if (n1 !== a * b) return say(`Count the ${neg ? "purple −1" : "1"} tiles again: ${b} in each row, ${a} rows. That's ${a} × ${b}.`, "bad");
+      const ones = neg ? `${a * b} purple tiles, each worth −1. That's <span class="m">−${a * b}</span>, so the minus stays!` : `<span class="m">${a * b}</span>.`;
       say(`🎉 <strong>${window.Lesson ? Lesson.praise() : "Yes!"}</strong> ${a} lots of <span class="m">(${ital(L)} ${sg} ${b})</span> is <span class="m">${a}${ital(L)}</span> and ${ones}
            <span class="display" style="display:block;margin:.4rem 0 0"><span class="m">${a}(${ital(L)} ${sg} ${b}) = ${a}${ital(L)} ${sg} ${a * b}</span></span>
            Press 🎲 <strong>New numbers</strong> to build another, or scroll down to the next game 👇`, "good");

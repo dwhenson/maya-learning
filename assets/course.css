@@ -4,31 +4,35 @@
 @font-face { font-family: "Nunito"; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("fonts/nunito-latin.woff2") format("woff2"); }
 @font-face { font-family: "Nunito"; font-style: italic; font-weight: 200 1000; font-display: swap; src: url("fonts/nunito-italic-latin.woff2") format("woff2"); }
 
+/* Pink and gold, as Maya asked (feedback 25 Nov 2026). */
 :root {
-  --bg: #f6f2ff;
-  --bg-blob: #ffe9f0;
+  --bg: #fff5f8;
+  --bg-blob: #fff0c7;
   --surface: #ffffff;
-  --ink: #2a2340;
-  --muted: #6f6787;
-  --rule: #e6dff7;
-  --accent: #6c4ce0;
+  --ink: #3a1f2e;
+  --muted: #86677a;
+  --rule: #f4d9e4;
+  --accent: #c92a62;      /* deep pink: buttons, links, headings */
   --accent-ink: #ffffff;
-  --accent-soft: #efe9ff;
-  --pop: #ff5c8a;
-  --pop-soft: #ffe4ec;
-  --sun: #ffc93c;
-  --teal: #10b3a3;
-  --teal-soft: #d8f7f3;
-  --part-a: #cbb9ff;   /* x tiles / first area piece */
-  --part-a-edge: #7d5ff0;
-  --part-b: #ffe08a;   /* 1 tiles / second area piece */
-  --part-b-edge: #e0a800;
-  --part-c: #a8ecd9;
-  --good: #149a4a;
+  --accent-soft: #ffebf2;
+  --pop: #b07d0a;         /* gold: chips you drag, play buttons */
+  --pop-ink: #ffffff;
+  --pop-soft: #fff1c9;
+  --sun: #f5c518;         /* bright gold: stars, highlights */
+  --teal: #c0587a;        /* rose: third colour */
+  --teal-soft: #fbe4ec;
+  --part-a: #ffbcd4;      /* x tiles / first area piece */
+  --part-a-edge: #c92a62;
+  --part-b: #ffe08a;      /* 1 tiles / second area piece */
+  --part-b-edge: #c99700;
+  --part-c: #ffd6b0;
+  --neg: #7a2e9e;         /* −1 tiles */
+  --neg-soft: #f1e2fa;
+  --good: #138a45;
   --good-soft: #dcfce7;
-  --bad: #e0244f;
-  --bad-soft: #ffe4ea;
-  --shadow: 0 6px 22px rgba(76, 52, 160, .10);
+  --bad: #c2410c;
+  --bad-soft: #ffedd5;
+  --shadow: 0 6px 22px rgba(170, 40, 95, .10);
   --radius: 22px;
   --serif: "Nunito", system-ui, sans-serif;   /* body + maths */
   --sans: "Nunito", system-ui, sans-serif;
@@ -36,20 +40,22 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #15122a; --bg-blob: #2a1830; --surface: #211d3a; --ink: #f1edff; --muted: #aaa2cc; --rule: #352f58;
-    --accent: #a68cff; --accent-ink: #15122a; --accent-soft: #2d2652; --pop: #ff8fb0; --pop-soft: #3d1a2a;
-    --sun: #ffd166; --teal: #3dd9c5; --teal-soft: #123a36;
-    --part-a: #5a45a8; --part-a-edge: #a68cff; --part-b: #8a6b14; --part-b-edge: #ffd166; --part-c: #1e5a4c;
-    --good: #4ade80; --good-soft: #143222; --bad: #ff7a95; --bad-soft: #3b1622;
+    --bg: #1f1218; --bg-blob: #2e2410; --surface: #2b1a22; --ink: #fbeef3; --muted: #c9a9b8; --rule: #4a2e3b;
+    --accent: #ff7aa8; --accent-ink: #1f1218; --accent-soft: #4a2335; --pop: #e8b730; --pop-ink: #1f1218; --pop-soft: #3d3010;
+    --sun: #ffd34d; --teal: #e58fab; --teal-soft: #3b1f2b;
+    --part-a: #9c3d62; --part-a-edge: #ff7aa8; --part-b: #8a6b14; --part-b-edge: #ffd166; --part-c: #7a4a2a;
+    --neg: #d4a8f5; --neg-soft: #3a2550;
+    --good: #4ade80; --good-soft: #143222; --bad: #fb923c; --bad-soft: #3b2410;
     --shadow: 0 6px 22px rgba(0, 0, 0, .35);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #15122a; --bg-blob: #2a1830; --surface: #211d3a; --ink: #f1edff; --muted: #aaa2cc; --rule: #352f58;
-  --accent: #a68cff; --accent-ink: #15122a; --accent-soft: #2d2652; --pop: #ff8fb0; --pop-soft: #3d1a2a;
-  --sun: #ffd166; --teal: #3dd9c5; --teal-soft: #123a36;
-  --part-a: #5a45a8; --part-a-edge: #a68cff; --part-b: #8a6b14; --part-b-edge: #ffd166; --part-c: #1e5a4c;
-  --good: #4ade80; --good-soft: #143222; --bad: #ff7a95; --bad-soft: #3b1622;
+  --bg: #1f1218; --bg-blob: #2e2410; --surface: #2b1a22; --ink: #fbeef3; --muted: #c9a9b8; --rule: #4a2e3b;
+  --accent: #ff7aa8; --accent-ink: #1f1218; --accent-soft: #4a2335; --pop: #e8b730; --pop-ink: #1f1218; --pop-soft: #3d3010;
+  --sun: #ffd34d; --teal: #e58fab; --teal-soft: #3b1f2b;
+  --part-a: #9c3d62; --part-a-edge: #ff7aa8; --part-b: #8a6b14; --part-b-edge: #ffd166; --part-c: #7a4a2a;
+  --neg: #d4a8f5; --neg-soft: #3a2550;
+  --good: #4ade80; --good-soft: #143222; --bad: #fb923c; --bad-soft: #3b2410;
   --shadow: 0 6px 22px rgba(0, 0, 0, .35);
 }
 
@@ -139,7 +145,7 @@ details.reveal[open] summary { margin-bottom: .5rem; }
 .tile { display:inline-grid; place-items:center; height:var(--u, 36px); border-radius:9px; border:2px solid; font:800 1.1rem var(--serif); color:var(--ink); flex:none; }
 .tile.tx { width:calc(var(--u, 36px) * 2.55); background:var(--part-a); border-color:var(--part-a-edge); font-style:italic; }
 .tile.t1 { width:var(--u, 36px); background:var(--part-b); border-color:var(--part-b-edge); }
-.tile.tn { width:var(--u, 36px); background:var(--bad-soft); border-color:var(--bad); color:var(--bad); font-size:.95rem; }
+.tile.tn { width:var(--u, 36px); background:var(--neg-soft); border-color:var(--neg); color:var(--neg); font-size:.95rem; }
 
 /* ---------- Figures ---------- */
 figure { margin: 1.25rem 0; }
@@ -190,7 +196,7 @@ html.is-dragging, html.is-dragging * { cursor: grabbing !important; }
 .video.short { aspect-ratio: 9 / 16; max-width: 15rem; margin: 0 auto; }
 .video .play {
   position: absolute; inset: 0; margin: auto; width: 4.2rem; height: 4.2rem; border-radius: 50%;
-  background: var(--pop); color: #fff; display: grid; place-items: center; font-size: 1.6rem;
+  background: var(--pop); color: var(--pop-ink); display: grid; place-items: center; font-size: 1.6rem;
   box-shadow: 0 6px 20px rgba(0,0,0,.35); transition: transform .15s;
 }
 .video:hover .play { transform: scale(1.1); }

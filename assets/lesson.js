@@ -10,7 +10,7 @@
  *   pop-up shows a "Watch on YouTube" link instead.
  */
 (function () {
-  const COLOURS = ["#6c4ce0", "#ff5c8a", "#ffc93c", "#10b3a3", "#5ab0ff"];
+  const COLOURS = ["#d6336c", "#ff8fb8", "#f5c518", "#ffe08a", "#b07d0a"];   // pink and gold
 
   // The learner. Set <html data-learner="Name"> to change it.
   const NAME = document.documentElement.dataset.learner || "Maya";
@@ -40,9 +40,26 @@
     }
   }
 
-  const KEY = "steps:" + location.pathname;
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  // Progress is saved per lesson. Netlify serves a lesson at both /lessons/x and /lessons/x.html,
+  // so the key uses the path without ".html" (older ticks saved under either form are merged in).
+  const norm = path => path.replace(/\.html$/, "").replace(/\/index$/, "/");
+  const PATH = norm(location.pathname);
+  const KEY = "steps:" + PATH;
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } };
+  function load() { return [...new Set([...read(KEY), ...read("steps:" + PATH + ".html")])]; }
   function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* private mode: fine */ } }
+  // How far through a lesson is (used by the home page). path can be "lessons/0001-x.html".
+  function progress(path) {
+    const p = norm(new URL(path, location.href).pathname);
+    const done = [...new Set([...read("steps:" + p), ...read("steps:" + p + ".html")])];
+    let total = 0; try { total = +localStorage.getItem("steps-total:" + p) || 0; } catch (e) { /* fine */ }
+    return { done: done.length, total };
+  }
+  // Remember how many steps this lesson has, so the home page knows when it's finished.
+  function countSteps() {
+    const n = document.querySelectorAll(".journey a[data-step]").length;
+    if (n) try { localStorage.setItem("steps-total:" + PATH, String(n)); } catch (e) { /* fine */ }
+  }
 
   function done(step) {
     const list = load();
@@ -127,6 +144,6 @@
   }
 
   window.Celebrate = { burst };
-  window.Lesson = { done, praise, name: NAME };
-  document.addEventListener("DOMContentLoaded", () => { paint(); initVideos(); });
+  window.Lesson = { done, praise, progress, name: NAME };
+  document.addEventListener("DOMContentLoaded", () => { countSteps(); paint(); initVideos(); });
 })();

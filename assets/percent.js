@@ -13,17 +13,17 @@
 (function () {
   const css = `
   .pb-task { text-align:center; font-weight:700; font-size:1.1rem; margin:.3rem 0 .2rem; }
-  .pb-tag { display:inline-block; background:var(--sun); color:#2a2340; font:800 1.2rem var(--display); padding:.2rem .9rem .2rem 1.3rem; border-radius:8px 18px 18px 8px; position:relative; margin:.3rem 0; }
+  .pb-tag { display:inline-block; background:var(--sun); color:#3a1f2e; font:800 1.2rem var(--display); padding:.2rem .9rem .2rem 1.3rem; border-radius:8px 18px 18px 8px; position:relative; margin:.3rem 0; }
   .pb-tag::before { content:""; position:absolute; left:.45rem; top:50%; width:.45rem; height:.45rem; border-radius:50%; background:var(--surface); transform:translateY(-50%); }
   .pb-wrap { position:relative; margin:2.2rem .4rem .6rem; height:58px; touch-action:none; }
   .pb-track { position:absolute; inset:0; display:flex; }
-  .pb-block { flex:none; height:100%; border:2px solid var(--surface); border-radius:8px; display:grid; place-items:center; font:800 .8rem var(--sans); color:#2a2340; transition:background .15s, opacity .15s; }
+  .pb-block { flex:none; height:100%; border:2px solid var(--surface); border-radius:8px; display:grid; place-items:center; font:800 .8rem var(--sans); color:var(--ink); transition:background .15s, opacity .15s; }
   .pb-block.base { background:var(--part-a); }
-  .pb-block.extra { background:var(--pop); color:#fff; }
+  .pb-block.extra { background:var(--pop); color:var(--pop-ink); }
   .pb-block.gone { background:repeating-linear-gradient(45deg, var(--bad-soft) 0 6px, transparent 6px 12px); border:2px dashed var(--bad); color:var(--bad); }
   .pb-block.empty { background:transparent; border:2px dashed var(--rule); color:transparent; }
   .pb-handle { position:absolute; top:-10px; bottom:-10px; width:26px; margin-left:-13px; border-radius:13px; background:var(--accent); border:3px solid var(--surface);
-    box-shadow:0 3px 10px rgba(0,0,0,.2); cursor:grab; display:grid; place-items:center; color:#fff; font-weight:800; font-size:.8rem; }
+    box-shadow:0 3px 10px rgba(0,0,0,.2); cursor:grab; display:grid; place-items:center; color:var(--accent-ink); font-weight:800; font-size:.8rem; }
   .pb-handle:active, html.is-dragging .pb-handle { cursor:grabbing; }
   .pb-handle:focus-visible { outline:3px solid var(--pop); outline-offset:2px; }
   .pb-hundred { position:absolute; top:-1.7rem; font:800 .8rem var(--sans); color:var(--muted); transform:translateX(-50%); white-space:nowrap; }

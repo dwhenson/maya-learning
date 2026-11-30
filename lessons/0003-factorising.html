@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6c4ce0">
+<meta name="theme-color" content="#d6336c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Maya's Maths">
@@ -32,11 +32,13 @@
 <header class="hero">
   <p class="kicker">Maya's maths · Lesson 3</p>
   <h1>Factorising: brackets <span data-sparkles>backwards</span> <span class="wiggle">🔄</span></h1>
-  <p class="lede">Hi Maya! 👋 You can turn <span class="m">3(<i>x</i> + 4)</span> into <span class="m">3<i>x</i> + 12</span>. Today you'll go the other way and put the brackets back in. About 20 minutes.</p>
+  <p class="lede">Hi Maya! 👋 You can turn <span class="m">3(<i>x</i> + 4)</span> into <span class="m">3<i>x</i> + 12</span>. Today you'll go the other way and put the brackets back in. We'll take it one small step at a time. About 25 minutes.</p>
 </header>
 
 <nav class="journey" aria-label="Lesson steps">
+  <a href="#factors" data-step="factors" title="Factor finder">🔢</a>
   <a href="#watch" data-step="watch" title="Watch">🎬</a>
+  <a href="#undo" data-step="undo" title="Undo a bracket">↩️</a>
   <a href="#deal" data-step="deal" title="Deal the tiles">🃏</a>
   <a href="#pull" data-step="pull" title="Pull out the number">🧲</a>
   <a href="#spot" data-step="spot" title="Spot the mistake">🕵️</a>
@@ -44,22 +46,41 @@
   <a href="#remember" data-step="quiz" title="Remember it">🧠</a>
 </nav>
 
+<!-- 0. FACTOR FINDER (warm-up added after Maya's "I didn't get it", 29 Nov) -->
+<section class="card" id="factors">
+  <div class="card-head"><span class="bubble">🔢</span><h2>Warm-up: factor finder</h2><span class="chip">3 min</span></div>
+  <p>Factorising needs one skill: spotting numbers that <strong>go into both</strong> of two numbers (no remainder). Let's practise that first.</p>
+  <p><strong>How to play:</strong> drag each pink number that goes into <strong>both</strong> into the green box (or tap it). Wrong ones get crossed out, so no stress!</p>
+  <div id="factor-finder"></div>
+</section>
+
 <!-- 1. WATCH -->
 <section class="card" id="watch">
   <div class="card-head"><span class="bubble">🎬</span><h2>Watch first</h2><span class="chip">5 min</span></div>
-  <p>Tap ▶ to play. Listen out for the words <strong>"highest common factor"</strong>.</p>
+  <p>Tap ▶ to play. You'll hear <strong>"highest common factor"</strong>: that's the biggest number you just found in the warm-up!</p>
   <button class="video" data-yt="UrOJrsRv9iI" data-step="watch" data-label="Factorisation (Corbettmaths) · 5 min"></button>
   <p class="meta">The end of the video takes out letters too, like <span class="m"><i>x</i>(<i>x</i> + 3)</span>. That's for another day, so stop when it gets there if you like.</p>
+</section>
+
+<!-- 1b. UNDO A BRACKET -->
+<section class="card" id="undo">
+  <div class="card-head"><span class="bubble">↩️</span><h2>Undo a bracket</h2><span class="chip">3 min</span></div>
+  <div class="box key">
+    <span class="label">⭐ The big idea</span>
+    In Lesson 1 you built <span class="m">3(<i>x</i> + 4)</span> as <strong>3 rows</strong> of <span class="m"><i>x</i> + 4</span>. <strong>Factorising</strong> goes backwards: you see the tiles, and work out the bracket.
+  </div>
+  <p><strong>How to play:</strong> look at the rows of tiles, then tap the answers.</p>
+  <div id="undo-game"></div>
 </section>
 
 <!-- 2. DEAL -->
 <section class="card" id="deal">
   <div class="card-head"><span class="bubble">🃏</span><h2>Deal the tiles</h2><span class="chip">4 min</span></div>
   <div class="box key">
-    <span class="label">⭐ The big idea</span>
-    <strong>Factorising</strong> is expanding backwards. <span class="m">3(<i>x</i> + 4)</span> was 3 equal rows of tiles. So to factorise, share the tiles into <strong>equal rows</strong>.
+    <span class="label">⭐ Now you make the rows</span>
+    This time the tiles are in a pile. Share them into <strong>equal rows</strong>. The number of rows is the number outside the bracket.
   </div>
-  <p><strong>How to play:</strong> tap a button to deal the tiles into that many rows, like dealing cards. 🟢 Green rows are all the same. 🔴 Red rows don't match. Find the <strong>most</strong> rows that work.</p>
+  <p><strong>How to play:</strong> tap a button to deal the tiles into that many rows, like dealing cards. 🟢 Green rows are all the same. 🟠 Orange rows don't match. Find the <strong>most</strong> rows that work.</p>
   <div id="deal-game"></div>
 </section>
 
@@ -67,8 +88,8 @@
 <section class="card" id="pull">
   <div class="card-head"><span class="bubble">🧲</span><h2>Pull out the number</h2><span class="chip">4 min</span></div>
   <div class="box">
-    <span class="label">📖 New words</span>
-    A <strong>common factor</strong> goes into both numbers. The <strong>highest common factor (HCF)</strong> is the biggest one. For 6 and 15 it's 3. Put the HCF outside the bracket, then divide to see what's left inside.
+    <span class="label">📖 Remember</span>
+    The <strong>highest common factor (HCF)</strong> is the biggest number that goes into both, like in the warm-up. For 6 and 15 it's 3. Put the HCF outside the bracket, then divide to see what's left inside.
   </div>
   <p><strong>How to play:</strong> drag the right pink number into the pink box outside the bracket (or tap it). Then pick what goes inside. Get through 5 for 5 stars ⭐</p>
   <div id="factorise"></div>
@@ -91,7 +112,7 @@
 <section class="card" id="practise">
   <div class="card-head"><span class="bubble">✏️</span><h2>Your turn</h2><span class="chip">5 min</span></div>
   <p>Factorise <strong>fully</strong>. Type it with brackets, like <span class="m">3(2x + 5)</span>. Press <strong>Enter</strong> or <strong>Check</strong>.</p>
-  <p class="meta">Get 8 right to finish. Some have a minus, like Lesson 2. If you slip, you'll see why.</p>
+  <p class="meta">Get 8 right to finish. The first 3 tell you the number to put outside, so you only work out the inside. Later ones have a minus, like Lesson 2.</p>
   <div id="practice"></div>
 </section>
 
@@ -144,6 +165,20 @@
     <label><input type="radio" name="feeling" value="Tricky"><span>😕 Tricky</span></label>
     <label><input type="radio" name="feeling" value="Lost"><span>😵‍💫 Lost</span></label>
   </fieldset>
+  <label for="fb-hardest"><strong>Which bit was hardest?</strong> <span class="meta">(optional)</span></label>
+  <select id="fb-hardest" name="hardest">
+    <option value="">Pick one…</option>
+    <option>Factor finder</option>
+    <option>Watch</option>
+    <option>Undo a bracket</option>
+    <option>Deal the tiles</option>
+    <option>Pull out the number</option>
+    <option>Spot the mistake</option>
+    <option>Practise</option>
+    <option>Remember it</option>
+    <option>All of it</option>
+    <option>Nothing, it was fine</option>
+  </select>
   <label for="fb-message"><strong>Anything to say or ask?</strong> <span class="meta">What was confusing? What did you like? What should be next?</span></label>
   <textarea id="fb-message" name="message" maxlength="2000" placeholder="e.g. I don't get why minus times minus is plus…"></textarea>
   <div class="fb-row"><button type="submit">Send 💌</button><p class="fb-status meta" aria-live="polite">It'll be read before your next lesson is made.</p></div>
@@ -171,6 +206,17 @@
     return { h, p, q };
   }
 
+  CommonFactors.mount(document.getElementById("factor-finder"), {
+    pairs: [[6, 9], [8, 12], [10, 15], [12, 18]],
+    onDone: () => Lesson.done("factors")
+  });
+
+  UndoBracket.mount(document.getElementById("undo-game"), {
+    rounds: [[3, 1, 4], [2, 1, 5], [4, 2, 1]],
+    letter: "x",
+    onDone: () => Lesson.done("undo")
+  });
+
   RowDeal.mount(document.getElementById("deal-game"), { xs: 6, ones: 9, letter: "x", onDone: () => Lesson.done("deal") });
 
   Factorise.mount(document.getElementById("factorise"), {
@@ -192,6 +238,8 @@
     onDone: () => Lesson.done("spot")
   });
 
+  let practiceCount = 0;
+
   // Read answers like "3(2x + 5)" or "3(2x-5)": number outside, then a bracket Expr can read.
   function readBracket(text) {
     const m = String(text).replace(/\s/g, "").replace(/[−–]/g, "-").match(/^(\d*)\((.+)\)$/);
@@ -205,14 +253,24 @@
     example: '<span class="m">3(2<i>x</i> + 5)</span>',
     onFinish: () => { Lesson.done("practice"); Celebrate.burst(); },
     generate() {
-      const { h, p, q } = pick(), L = pickLetter(), minus = Math.random() < .25;
+      practiceCount++;
+      const helped = practiceCount <= 3;                  // first 3: we tell her the number outside
+      const { h, p, q } = pick(), L = pickLetter(), minus = !helped && Math.random() < .3;
       const a = h * p, b = h * q, s = minus ? "-" : "+";
       const prompt = `${term(a, L)} ${s} ${b}`;
       const show = Expr.html(`${h}(${term(p, L)} ${s} ${q})`);
       return {
         prompt, show,
+        promptHTML: `<span class="m">${Expr.html(prompt)}</span>` + (helped
+          ? `<span class="meta" style="display:block;font-size:1rem;margin-top:.3rem">💡 Helper: put <strong>${h}</strong> outside. What goes inside? <span class="m">${h}( ? )</span></span>` : ""),
         check(text) {
           const r = readBracket(text);
+          if (!r && helped) {
+            // On helper questions, just the inside is fine too.
+            const inside = Expr.parse(text);
+            if (inside && Expr.equal(inside, Expr.parse(`${term(p, L)} ${s} ${q}`))) return { ok: true, tidy: `✅ ${Lesson.praise()} So <span class="m">${Expr.html(prompt)} = ${show}</span>.` };
+            if (inside) return { ok: false, hint: `Divide each part by ${h}: <span class="m">${Expr.html(term(a, L))} ÷ ${h}</span> and <span class="m">${b} ÷ ${h}</span>.` };
+          }
           if (!r) return null;
           const target = Expr.parse(prompt);
           const expanded = {}; for (const key in r.inside) expanded[key] = r.inside[key] * r.k;
